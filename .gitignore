@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+
+# Tests et outils
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Données et résultats générés
+data/
+resultat.json
+profile.out
+*.ndjson
+
+# Éditeur et système
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
