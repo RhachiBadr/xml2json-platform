@@ -1,6 +1,8 @@
 """Utilitaires de traitement sécurisé des fichiers importés."""
 import re
 from pathlib import Path
+import tempfile
+from typing import BinaryIO
 
 from fastapi import UploadFile
 from pydantic import ValidationError
@@ -64,4 +66,27 @@ def download_filename(original: str | None) -> str:
     stem = Path(original or "").stem
     safe = re.sub(r"[^A-Za-z0-9._-]", "_", stem)[:100].strip(".")
     return f"{safe or 'result'}.json"
+
+def copy_limited(upload: UploadFile, max_bytes: int) -> BinaryIO:
+    """Copie le fichier reçu dans un fichier temporaire dont on est propriétaire.
+
+    Le plafond est vérifié pendant la copie, indépendamment de l'en-tête
+    Content-Length. Le fichier temporaire est supprimé à sa fermeture.
+    """
+    tmp = tempfile.TemporaryFile()
+    copied = 0
+    try:
+        while chunk := upload.file.read(1024 * 1024):
+            copied += len(chunk)
+            if copied > max_bytes:
+                raise InputTooLargeError(
+                    "Le fichier dépasse la taille maximale autorisée.",
+                    details={"max_bytes": max_bytes},
+                )
+            tmp.write(chunk)
+    except BaseException:
+        tmp.close()
+        raise
+    tmp.seek(0)
+    return tmp
 

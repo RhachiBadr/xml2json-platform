@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import time
-from typing import Literal
+
+from collections.abc import Iterator
+from typing import Any, BinaryIO, Literal
 
 from pydantic import BaseModel, ConfigDict
 
@@ -13,6 +15,7 @@ from xml2json.core.parser import SecureXmlParser
 from xml2json.core.schema_validators import DtdValidator, XsdValidator
 from xml2json.core.tree_converter import TreeConverter
 from xml2json.core.validation import ValidationReport, Validator
+from xml2json.core.streaming import StreamingConverter
 
 
 class SchemaSource(BaseModel):
@@ -37,9 +40,20 @@ class ConversionService:
         *,
         parser: SecureXmlParser | None = None,
         converter: Converter | None = None,
+        stream_converter: StreamingConverter | None = None,
     ) -> None:
         self._parser = parser or SecureXmlParser()
         self._converter = converter or TreeConverter(self._parser)
+        self._stream_converter = stream_converter or StreamingConverter()
+
+    def stream_records(
+        self,
+        stream: BinaryIO,
+        record_tag: str,
+        options: ConversionOptions | None = None,
+    ) -> Iterator[Any]:
+        """Produit les enregistrements d'un gros document, un par un."""
+        return self._stream_converter.iter_records(stream, record_tag, options)
 
     def validate(self, xml: bytes | str, schema: SchemaSource) -> ValidationReport:
         return self._build_validator(schema).validate(xml)
