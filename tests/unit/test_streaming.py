@@ -2,6 +2,7 @@ import json
 from io import BytesIO, StringIO
 
 from lxml import etree
+from xml2json.core.parser import SecureXmlParser
 
 from xml2json.core.options import ConversionOptions
 from xml2json.core.streaming import (
@@ -77,3 +78,26 @@ def test_write_ndjson_one_record_per_line():
     assert count == 2
     assert [json.loads(line) for line in out.getvalue().splitlines()] == [{"a": 1}, {"b": "é"}]
     assert "é" in out.getvalue()
+
+class SpyParser(SecureXmlParser):
+    """Garde une référence à la racine pour observer sa taille."""
+
+    root = None
+
+    def iterparse(self, stream, **kwargs):
+        for event, el in super().iterparse(stream, **kwargs):
+            if self.root is None:
+                self.root = el
+            yield event, el
+
+
+def test_processed_records_are_released_from_the_tree():
+    xml = b"<r>" + b"<p><a>1</a></p>" * 20000 + b"</r>"
+    parser = SpyParser()
+    sizes = [
+        len(parser.root)
+        for _ in StreamingConverter(parser).iter_records(BytesIO(xml), "p")
+    ]
+    assert len(sizes) == 20000
+    # Sans libération, la racine garderait ses 20 000 enfants.
+    assert max(sizes) < 10000

@@ -12,16 +12,21 @@ class ElementMapper:
     def __init__(self, options: ConversionOptions) -> None:
         self._opts = options
 
-    def name(self, tag: str, nsmap: dict) -> str:
-        """Applique la politique d'espaces de noms à un nom lxml '{uri}local'."""
+    def name(self, tag: str, owner: etree._Element) -> str:
+        """Applique la politique d'espaces de noms à un nom lxml '{uri}local'.
+
+        `owner` est l'élément dont on lit les préfixes déclarés. Son `nsmap`
+        n'est calculé que si le nom est réellement dans un espace de noms.
+        """
         if not tag.startswith("{"):
             return tag
         uri, local = tag[1:].split("}", 1)
-        if self._opts.namespace_mode is NamespaceMode.URI:
+        mode = self._opts.namespace_mode
+        if mode is NamespaceMode.URI:
             return tag
-        if self._opts.namespace_mode is NamespaceMode.STRIP:
+        if mode is NamespaceMode.STRIP:
             return local
-        for prefix, ns_uri in nsmap.items():
+        for prefix, ns_uri in owner.nsmap.items():
             if prefix and ns_uri == uri:
                 return f"{prefix}:{local}"
         return local                     # espace de noms par défaut
@@ -31,13 +36,13 @@ class ElementMapper:
         obj: dict[str, Any] = {}
 
         for key, value in el.attrib.items():
-            obj[opts.attr_prefix + self.name(key, el.nsmap)] = value
+            obj[opts.attr_prefix + self.name(key, el)] = value
 
         grouped: dict[str, list[Any]] = {}
         for child in el:
             if not isinstance(child.tag, str):   # commentaire, instruction
                 continue
-            child_name = self.name(child.tag, child.nsmap)
+            child_name = self.name(child.tag, child)
             grouped.setdefault(child_name, []).append(self.element(child))
 
         for child_name, values in grouped.items():
@@ -55,6 +60,11 @@ class ElementMapper:
 
     @staticmethod
     def _text(el: etree._Element) -> str | None:
+        if len(el) == 0:                 # feuille : le cas le plus fréquent
+            text = el.text
+            if not text:
+                return None
+            return text.strip() or None
         parts = [el.text] + [child.tail for child in el]
         joined = " ".join(p.strip() for p in parts if p and p.strip())
         return joined or None

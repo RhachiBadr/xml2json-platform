@@ -67,12 +67,13 @@ class StreamingConverter:
 
 def write_json_array(records: Iterable[Any], out: TextIO) -> int:
     """Écrit les enregistrements sous forme de tableau JSON, au fil de l'eau."""
+    encoder = json.JSONEncoder(ensure_ascii=False)
     out.write("[")
     count = 0
     for record in records:
         if count:
             out.write(",")
-        out.write(json.dumps(record, ensure_ascii=False))
+        out.write(encoder.encode(record))
         count += 1
     out.write("]")
     return count
@@ -80,9 +81,10 @@ def write_json_array(records: Iterable[Any], out: TextIO) -> int:
 
 def write_ndjson(records: Iterable[Any], out: TextIO) -> int:
     """Écrit un enregistrement JSON par ligne (format adapté aux gros volumes)."""
+    encoder = json.JSONEncoder(ensure_ascii=False)
     count = 0
     for record in records:
-        out.write(json.dumps(record, ensure_ascii=False))
+        out.write(encoder.encode(record))
         out.write("\n")
         count += 1
     return count

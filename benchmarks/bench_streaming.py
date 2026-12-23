@@ -87,9 +87,10 @@ def run(mode: str, path: Path) -> None:
     )
 
 
-def compare(path: Path) -> None:
+def compare(path: Path, repeat: int) -> None:
     for mode in ("tree", "stream"):
-        subprocess.run([sys.executable, __file__, "run", mode, str(path)], check=True)
+        for _ in range(repeat):
+            subprocess.run([sys.executable, __file__, "run", mode, str(path)], check=True)
 
 
 if __name__ == "__main__":
@@ -106,6 +107,7 @@ if __name__ == "__main__":
 
     c = sub.add_parser("compare")
     c.add_argument("path", type=Path, nargs="?", default=Path("data/big.xml"))
+    c.add_argument("--repeat", type=int, default=3)
 
     args = cli.parse_args()
     if args.command == "generate":
@@ -113,4 +115,4 @@ if __name__ == "__main__":
     elif args.command == "run":
         run(args.mode, args.path)
     else:
-        compare(args.path)
+        compare(args.path, args.repeat)

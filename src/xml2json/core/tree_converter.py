@@ -28,4 +28,4 @@ class TreeConverter(Converter):
     ) -> dict[str, Any]:
         mapper = ElementMapper(options or ConversionOptions())
         root = self._parser.parse(source).getroot()
-        return {mapper.name(root.tag, root.nsmap): mapper.element(root)}
+        return {mapper.name(root.tag, root): mapper.element(root)}
