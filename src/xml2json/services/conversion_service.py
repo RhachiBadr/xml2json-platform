@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import time
-
 from collections.abc import Iterator
 from typing import Any, BinaryIO, Literal
 
@@ -13,9 +12,9 @@ from xml2json.core.exceptions import SchemaValidationError
 from xml2json.core.options import ConversionOptions
 from xml2json.core.parser import SecureXmlParser
 from xml2json.core.schema_validators import DtdValidator, XsdValidator
+from xml2json.core.streaming import StreamingConverter
 from xml2json.core.tree_converter import TreeConverter
 from xml2json.core.validation import ValidationReport, Validator
-from xml2json.core.streaming import StreamingConverter
 
 
 class SchemaSource(BaseModel):

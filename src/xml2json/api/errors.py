@@ -5,12 +5,12 @@ from fastapi.responses import JSONResponse
 
 from xml2json.core.exceptions import (
     InputTooLargeError,
+    InvalidRequestError,
     InvalidSchemaError,
     SchemaValidationError,
     SecurityViolationError,
     XmlJsonError,
     XmlSyntaxError,
-    InvalidRequestError,
 )
 
 _STATUS_BY_TYPE = (

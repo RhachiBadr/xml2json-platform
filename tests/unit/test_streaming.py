@@ -2,9 +2,9 @@ import json
 from io import BytesIO, StringIO
 
 from lxml import etree
-from xml2json.core.parser import SecureXmlParser
 
 from xml2json.core.options import ConversionOptions
+from xml2json.core.parser import SecureXmlParser
 from xml2json.core.streaming import (
     StreamingConverter,
     release_element,

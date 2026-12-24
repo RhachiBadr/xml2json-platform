@@ -1,9 +1,9 @@
 import json
+from itertools import chain
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, File, Form, UploadFile
 from fastapi.responses import StreamingResponse
-from itertools import chain
 
 from xml2json.api.dependencies import get_app_settings, get_service
 from xml2json.api.errors import error_body
