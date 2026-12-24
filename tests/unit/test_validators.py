@@ -1,6 +1,7 @@
 import pytest
 
 from xml2json.core.exceptions import (
+    InputTooLargeError,
     InvalidSchemaError,
     SecurityViolationError,
 )
@@ -138,3 +139,23 @@ def test_dtd_external_reference_is_blocked():
     evil = '<!ENTITY % ext SYSTEM "file:///etc/passwd">'
     with pytest.raises(SecurityViolationError):
         DtdValidator(evil)
+
+def test_dtd_must_be_utf8():
+    with pytest.raises(InvalidSchemaError):
+        DtdValidator("<!-- é -->".encode("latin-1"))
+
+
+def test_dtd_over_size_limit_is_rejected():
+    with pytest.raises(InputTooLargeError):
+        DtdValidator("<!-- " + "x" * 1_000_001 + " -->")
+
+
+def test_dtd_with_a_syntax_error_is_rejected():
+    with pytest.raises(InvalidSchemaError):
+        DtdValidator("<!ELEMENT livre (titre,")
+
+
+def test_dtd_malformed_document_gives_fatal_report(dtd):
+    report = dtd.validate('<livre id="7"><titre>Dune</livre>')
+    assert report.is_valid is False
+    assert report.issues[0].severity == "fatal"

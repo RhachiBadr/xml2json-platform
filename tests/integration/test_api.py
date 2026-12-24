@@ -3,6 +3,7 @@ from fastapi.testclient import TestClient
 
 from xml2json.api.main import create_app
 from xml2json.config import Settings
+from xml2json.core.exceptions import XmlJsonError
 
 XSD = """<?xml version="1.0"?>
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
@@ -146,3 +147,15 @@ def test_openapi_documents_the_endpoints(client):
     response = client.get("/openapi.json")
     assert response.status_code == 200
     assert "/api/v1/convert" in response.json()["paths"]
+
+def test_unmapped_domain_errors_default_to_400():
+    class BrokenService:
+        def convert(self, *args, **kwargs):
+            raise XmlJsonError("boom")
+
+    client = TestClient(create_app(service=BrokenService()))
+    response = client.post("/api/v1/convert", json={"xml": "<a/>"})
+    assert response.status_code == 400
+    assert response.json()["error"]["code"] == "xml_json_error"
+
+    

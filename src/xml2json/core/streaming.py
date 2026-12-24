@@ -26,8 +26,6 @@ def release_element(el: etree._Element) -> None:
 
 
 def _matches(el: etree._Element, record_tag: str) -> bool:
-    if not isinstance(el.tag, str):
-        return False
     if el.tag == record_tag:
         return True
     # Un nom sans espace de noms ('p') correspond au nom local ('{uri}p').
