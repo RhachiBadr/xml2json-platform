@@ -53,3 +53,17 @@ def json_download_name(original: str | None) -> str:
 def should_preview(size_bytes: int) -> bool:
     """Les très gros documents ne sont pas affichés dans le navigateur."""
     return size_bytes <= PREVIEW_LIMIT_BYTES
+
+def status_badge(connected: bool) -> str:
+    """Pastille HTML indiquant l'état de la connexion au service."""
+    state, label = ("ok", "Service connecté") if connected else ("ko", "Service injoignable")
+    return f'<span class="status {state}"><span class="dot"></span>{label}</span>'
+
+
+def format_size(size_bytes: int) -> str:
+    """Taille lisible, avec la virgule décimale française."""
+    if size_bytes < 1024:
+        return f"{size_bytes} o"
+    if size_bytes < 1024**2:
+        return f"{size_bytes / 1024:.1f} Ko".replace(".", ",")
+    return f"{size_bytes / 1024**2:.1f} Mo".replace(".", ",")

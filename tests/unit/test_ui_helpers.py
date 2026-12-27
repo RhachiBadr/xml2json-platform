@@ -3,9 +3,11 @@ import pytest
 from xml2json.sdk import ValidationIssue, ValidationReport
 from xml2json.ui.helpers import (
     build_options,
+    format_size,
     issues_to_rows,
     json_download_name,
     should_preview,
+    status_badge,
 )
 
 BASE = dict(attr_prefix="@", text_key="#text", namespace_mode="prefix", empty_as="null")
@@ -57,3 +59,17 @@ def test_json_download_name_is_sanitized(original, expected):
 def test_large_documents_are_not_previewed():
     assert should_preview(1_000) is True
     assert should_preview(10_000_000) is False
+
+def test_status_badge_reflects_the_connection_state():
+    assert 'class="status ok"' in status_badge(True)
+    assert "Service connecté" in status_badge(True)
+    assert 'class="status ko"' in status_badge(False)
+    assert "injoignable" in status_badge(False)
+
+
+@pytest.mark.parametrize(
+    "size, expected",
+    [(0, "0 o"), (1023, "1023 o"), (2048, "2,0 Ko"), (1_572_864, "1,5 Mo")],
+)
+def test_format_size_uses_french_decimals(size, expected):
+    assert format_size(size) == expected
