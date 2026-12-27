@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<entreprise nom="Atlas Tech Maroc" rc="123456" ice="001548963000045" date_export="2026-12-27T12:53:00Z">
+
+  <!-- 1. DÉPARTEMENTS & EMPLOYÉS -->
+  <departements>
+    <departement code="IT" budget="1500000" devise="MAD">
+      <nom>Systèmes d'Information</nom>
+      <responsable id="EMP-001">
+        <nom_complet>Youssef Bennani</nom_complet>
+        <email>y.bennani@atlastech.ma</email>
+        <telephone>+212661001122</telephone>
+        <competences>
+          <competence niveau="Expert">Architecture Cloud</competence>
+          <competence niveau="Avancé">XML / XSLT</competence>
+          <competence niveau="Intermédiaire">Python</competence>
+        </competences>
+      </responsable>
+      <equipe taille="3">
+        <employe id="EMP-002" actif="true" teletravail="true">
+          <nom_complet>Salma El Idrissi</nom_complet>
+          <poste>Développeuse Backend</poste>
+          <date_embauche>2023-03-15</date_embauche>
+          <salaire_mensuel>18500.00</salaire_mensuel>
+        </employe>
+        <employe id="EMP-003" actif="true" teletravail="false">
+          <nom_complet>Mehdi Tazi</nom_complet>
+          <poste>Ingénieur DevOps</poste>
+          <date_embauche>2024-09-01</date_embauche>
+          <salaire_mensuel>21000.00</salaire_mensuel>
+        </employe>
+      </equipe>
+    </departement>
+
+    <departement code="COM" budget="850000" devise="MAD">
+      <nom>Commercial &amp; Ventes</nom>
+      <responsable id="EMP-010">
+        <nom_complet>Khadija Alaoui</nom_complet>
+        <email>k.alaoui@atlastech.ma</email>
+        <telephone>+212662334455</telephone>
+      </responsable>
+    </departement>
+  </departements>
+
+  <!-- 2. CATALOGUE PRODUITS & STOCKS -->
+  <catalogue>
+    <produit sku="SRV-DELL-R750" disponible="true" categorie="Serveurs">
+      <designation>Serveur Rack PowerEdge R750</designation>
+      <description><![CDATA[Serveur 2U haute performance avec double processeur Xeon et support RAID matériel <10Gbps>.]]></description>
+      <specifications>
+        <cpu>2x Intel Xeon Silver 4314</cpu>
+        <ram unite="Go">128</ram>
+        <stockage unite="To" type="NVMe">4</stockage>
+      </specifications>
+      <tarification devise="MAD" tva="20">
+        <prix_ht>42000.00</prix_ht>
+        <prix_ttc>50400.00</prix_ttc>
+      </tarification>
+      <entrepots>
+        <stock lieu="Fès - Zone Industrielle">12</stock>
+        <stock lieu="Casablanca - Ain Sebaa">28</stock>
+      </entrepots>
+    </produit>
+
+    <produit sku="SW-CISCO-9200" disponible="true" categorie="Réseau">
+      <designation>Switch Cisco Catalyst 9200L 48 ports</designation>
+      <description><![CDATA[Commutateur manageable niveau 3 avec 4x10G uplinks et alimentation redondante.]]></description>
+      <specifications>
+        <ports>48x 1GbE PoE+</ports>
+        <consommation unite="W">740</consommation>
+      </specifications>
+      <tarification devise="MAD" tva="20">
+        <prix_ht>19500.00</prix_ht>
+        <prix_ttc>23400.00</prix_ttc>
+      </tarification>
+      <entrepots>
+        <stock lieu="Fès - Zone Industrielle">5</stock>
+        <stock lieu="Casablanca - Ain Sebaa">14</stock>
+      </entrepots>
+    </produit>
+
+    <produit sku="LIC-ERP-PRO" disponible="true" categorie="Logiciel">
+      <designation>Licence ERP Cloud Annuelle (50 utilisateurs)</designation>
+      <description><![CDATA[Abonnement SaaS incluant sauvegardes quotidiennes et support 24/7.]]></description>
+      <tarification devise="MAD" tva="20">
+        <prix_ht>30000.00</prix_ht>
+        <prix_ttc>36000.00</prix_ttc>
+      </tarification>
+    </produit>
+  </catalogue>
+
+  <!-- 3. COMMANDES CLIENTS & FACTURATION -->
+  <commandes>
+    <commande numero="CMD-2026-0891" statut="Livrée" mode_paiement="Virement">
+      <date_commande>2026-12-10</date_commande>
+      <client id="CLI-405" type="Entreprise">
+        <raison_sociale>Logistique Saïss SARL</raison_sociale>
+        <ice>002987456000012</ice>
+        <adresse>
+          <rue>45 Boulevard Hassan II</rue>
+          <ville>Fès</ville>
+          <code_postal>30000</code_postal>
+          <pays code="MA">Maroc</pays>
+        </adresse>
+      </client>
+      <lignes>
+        <ligne numero="1" sku_ref="SRV-DELL-R750">
+          <quantite>2</quantite>
+          <prix_unitaire_ht>42000.00</prix_unitaire_ht>
+          <remise_pourcent>5</remise_pourcent>
+          <total_ligne_ht>79800.00</total_ligne_ht>
+        </ligne>
+        <ligne numero="2" sku_ref="SW-CISCO-9200">
+          <quantite>1</quantite>
+          <prix_unitaire_ht>19500.00</prix_unitaire_ht>
+          <remise_pourcent>0</remise_pourcent>
+          <total_ligne_ht>19500.00</total_ligne_ht>
+        </ligne>
+      </lignes>
+      <totaux devise="MAD">
+        <total_ht>99300.00</total_ht>
+        <montant_tva>19860.00</montant_tva>
+        <total_ttc>119160.00</total_ttc>
+      </totaux>
+    </commande>
+
+    <commande numero="CMD-2026-0914" statut="En cours" mode_paiement="Chèque">
+      <date_commande>2026-12-26</date_commande>
+      <client id="CLI-512" type="Administration">
+        <raison_sociale>Université Euro-Méditerranéenne</raison_sociale>
+        <adresse>
+          <rue>Route de Meknès</rue>
+          <ville>Fès</ville>
+          <code_postal>30070</code_postal>
+          <pays code="MA">Maroc</pays>
+        </adresse>
+      </client>
+      <lignes>
+        <ligne numero="1" sku_ref="LIC-ERP-PRO">
+          <quantite>3</quantite>
+          <prix_unitaire_ht>30000.00</prix_unitaire_ht>
+          <remise_pourcent>10</remise_pourcent>
+          <total_ligne_ht>81000.00</total_ligne_ht>
+        </ligne>
+      </lignes>
+      <totaux devise="MAD">
+        <total_ht>81000.00</total_ht>
+        <montant_tva>16200.00</montant_tva>
+        <total_ttc>97200.00</total_ttc>
+      </totaux>
+    </commande>
+  </commandes>
+
+</entreprise>
