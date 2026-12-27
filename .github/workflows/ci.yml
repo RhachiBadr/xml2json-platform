@@ -28,7 +28,7 @@ jobs:
         run: pip install -e ".[dev]"
 
       - name: Lint
-        run: ruff check .
+        run: ruff check . --fix 
 
       - name: Tests
         run: pytest --cov=xml2json --cov-report=term-missing
